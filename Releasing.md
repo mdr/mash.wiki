@@ -1,6 +1,7 @@
 1. Run `versions = mash.release.prepareBuildSbt` (updates `build.sbt` and calculates version numbers)
 2. Edit `CHANGELOG` to add date
 3. `git.commit -a "Release $versions.release"; git.push`
-4. Create executable jar and deb package: `sbt assembly debian:packageBin`:`target/scala-2.12/mash-$VERSION.jar` 5. `mash.release.createGithubRelease versions.new`
+4. Create executable jar and deb package: `sbt assembly debian:packageBin` (creates `target/scala-2.12/mash-$VERSION.jar`)
+5. `mash.release.createGithubRelease versions.new`
 6. Add artefacts from step #4
 7. Update brew
